@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geleceğin İklimi</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#fff;--bg2:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#86868b;--line:rgba(0,0,0,.1);--nav:rgba(255,255,255,.8);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--bg2:#161617;--card:#1d1d1f;--ink:#f5f5f7;--line:rgba(255,255,255,.14);--nav:rgba(22,22,23,.8);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--bg2:#161617;--card:#1d1d1f;--ink:#f5f5f7;--line:rgba(255,255,255,.14);--nav:rgba(22,22,23,.8);color-scheme:dark}
+html{background:var(--bg);scroll-padding-top:calc(env(safe-area-inset-top,0px) + 48px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--nav);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #0071e3;outline-offset:3px}
+nav.glass{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;height:48px;background:var(--nav);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav-l a{font-size:12px;opacity:.75;transition:opacity .3s}.nav-l a:hover,.nav-l a.on{opacity:1}.nav-l a.on{font-weight:600}
+.nav-l::-webkit-scrollbar{display:none}
+.mute{color:var(--mute)}.bg1{background:var(--bg)}.bg2{background:var(--bg2)}
+.btn{display:inline-block;background:#0071e3;color:#fff;border-radius:999px;padding:.75rem 1.5rem;font-size:1.05rem;transition:background .3s}
+.btn:hover{background:#0077ed}.btn.sm{padding:.3rem .9rem;font-size:12px}
+.lnk{color:#0071e3;font-size:1.05rem}.lnk:hover{text-decoration:underline}
+.h2{font-size:clamp(2rem,5vw,3rem);font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.sub{color:var(--mute);font-size:1.25rem;margin-top:.75rem}
+.tag{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:#86868b}
+.ic{width:3.5rem;height:3.5rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.card{position:relative;overflow:hidden;border-radius:1.5rem;background:var(--card);transition:all .5s}
+.rv.in.card:hover{transform:scale(1.01)}
+.card h3{font-size:1.75rem;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:.5rem;max-width:20rem}
+.tile{position:absolute;right:1.5rem;bottom:1.5rem;width:7rem;height:7rem;border-radius:1.75rem;display:grid;place-items:center;color:#fff}
+.chip{position:absolute;display:flex;flex-direction:column;padding:.6rem 1rem;border-radius:1rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f5f5f7;font-size:.75rem}
+.chip b{font-size:1.25rem}
+.globe{position:absolute;left:50%;top:50%;height:88%;transform:translate(-50%,-50%);animation:fl 8s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(-50%,-52%)}}
+.dot{width:3rem;height:3rem;border-radius:999px;border:0;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.dot:hover{transform:scale(1.08)}.dot.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+#scard{transition:background-color .7s ease}#sc-in{transition:opacity .2s}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;border-radius:1.5rem;border:1.5px dashed var(--mute);color:var(--mute);background:var(--card);text-align:center;padding:1.5rem;margin:0 auto}
+.tok{position:absolute;font-size:2.6rem;line-height:1;background:none;border:0;cursor:pointer;animation:pop .25s}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.foot a{display:block;margin-top:.5rem;color:var(--mute)}.foot a:hover{text-decoration:underline}
+@media(max-width:639px){.chip{display:none}}
+@media(prefers-reduced-motion:reduce){.globe{animation:none}.rv{transition:none;opacity:1;transform:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+<symbol id="i-img" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+</svg>
+
+<nav class="glass"><div class="max-w-6xl mx-auto h-full px-4 flex items-center justify-between gap-4">
+<a href="#gelecek" class="flex items-center gap-1.5 font-semibold text-sm shrink-0"><svg class="ic" style="width:1.1rem;height:1.1rem;color:#0f9d6e"><use href="#i-leaf"/></svg>İklim 2100</a>
+<div class="nav-l flex gap-5 overflow-x-auto whitespace-nowrap" style="scrollbar-width:none"><a href="#gelecek">Gelecek</a><a href="#sunum">Sunum</a><a href="#afis">Afiş</a><a href="#pano">Pano</a><a href="#oyun">Oyun</a><a href="#video">Video</a></div>
+<a href="#oyun" class="btn sm hidden sm:inline-block shrink-0">Oyna</a>
+</div></nav>
+
+<!-- 1. GELECEK (ana sayfa) -->
+<main id="v-gelecek">
+<section class="bg1 text-center px-6 pt-20 md:pt-28 pb-16">
+ <div class="rv"><h1 class="text-5xl md:text-7xl font-semibold tracking-tight">Geleceğin İklimi</h1>
+ <p class="sub md:text-3xl">Dünya yarın nasıl şekillenecek?</p>
+ <div class="mt-8 flex flex-wrap items-center justify-center gap-6"><a class="btn" href="#oyun">Oyunu oyna</a><a class="lnk" href="#gelecek" data-go="senaryo">Daha fazla bilgi &gt;</a></div></div>
+ <div class="rv max-w-6xl mx-auto mt-14 rounded-3xl overflow-hidden relative aspect-[4/3] md:aspect-[16/8]" style="background:radial-gradient(60% 60% at 50% 100%,rgba(56,189,248,.25),transparent),linear-gradient(#0b1d33,#02060c);box-shadow:0 40px 80px -20px rgba(0,0,0,.35)">
+  <svg class="globe" viewBox="0 0 400 400" role="img" aria-label="Dünya modeli">
+   <defs>
+    <radialGradient id="oc" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#4fc3f7"/><stop offset=".55" stop-color="#0b5ea8"/><stop offset="1" stop-color="#06203f"/></radialGradient>
+    <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset=".8" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sd" cx=".7" cy=".7" r=".8"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+    <linearGradient id="ld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86efac"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+    <clipPath id="cp"><circle cx="200" cy="200" r="150"/></clipPath>
+   </defs>
+   <circle cx="200" cy="200" r="195" fill="url(#gl)"/><circle cx="200" cy="200" r="150" fill="url(#oc)"/>
+   <g clip-path="url(#cp)" fill="url(#ld)" opacity=".9"><path d="M110 110c30-22 70-10 78 18s-22 38-14 66-34 46-44 82-34 16-38-20 12-52-6-80 4-48 24-66z"/><path d="M232 118c26-14 64 0 70 30s-26 36-22 66-30 66-54 50-10-52-28-72 6-56 34-74z"/><path d="M290 190c22-8 44 6 38 24s-30 22-42 14-6-30 4-38z"/></g>
+   <circle cx="200" cy="200" r="150" fill="url(#sd)"/>
+  </svg>
+  <div class="chip" style="left:5%;top:14%"><b>+1,5 °C</b><span>Paris Anlaşması sınırı</span></div>
+  <div class="chip" style="right:5%;bottom:14%"><b>2050</b><span>Net-sıfır hedef yılı</span></div>
+ </div>
+</section>
+
+<section class="text-[#f5f5f7] py-24 md:py-32 px-6" style="background:radial-gradient(60% 50% at 50% 0%,rgba(16,185,129,.18),transparent),#000">
+ <div class="max-w-6xl mx-auto">
+  <h2 class="rv text-4xl md:text-6xl font-bold tracking-tight text-center pb-2 bg-gradient-to-r from-gray-100 via-emerald-200 to-sky-400 bg-clip-text text-transparent">Rakamlarla değişen dünya.</h2>
+  <div class="rv grid md:grid-cols-3 gap-14 md:gap-8 mt-20 text-center">
+   <div><p class="text-6xl md:text-7xl font-semibold tracking-tight">≈1,1 °C</p><p class="mt-3 text-[#86868b] max-w-xs mx-auto">Son on yılda sanayi öncesine göre ortalama ısınma</p></div>
+   <div><p class="text-6xl md:text-7xl font-semibold tracking-tight">≈20 cm</p><p class="mt-3 text-[#86868b] max-w-xs mx-auto">1901’den beri küresel deniz seviyesi artışı</p></div>
+   <div><p class="text-6xl md:text-7xl font-semibold tracking-tight">2050</p><p class="mt-3 text-[#86868b] max-w-xs mx-auto">Pek çok ülkenin net-sıfır emisyon hedef yılı</p></div>
+  </div>
+  <p class="rv text-center text-xs text-[#86868b] mt-16">Kaynak: IPCC Altıncı Değerlendirme Raporu (AR6)</p>
+ </div>
+</section>
+
+<section class="bg2 py-24 md:py-32 px-6"><div class="max-w-6xl mx-auto">
+ <div class="rv mb-12"><h2 class="h2">Geleceği değiştirecek buluşlar.</h2><p class="sub">Enerjiden tarıma, yeni teknolojiler iklimin yönünü belirleyecek.</p></div>
+ <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+  <article class="rv card p-8 md:p-10 md:col-span-7 min-h-[22rem]"><p class="tag">Enerji</p><h3>Güneş ve rüzgârla çalışan dünya</h3><p class="mute mt-3 max-w-sm">Yenilenebilir kaynaklar elektrik üretiminde hızla büyüyor; piller bu geçişi mümkün kılıyor.</p><div class="tile" style="background:linear-gradient(135deg,#fbbf24,#f97316)"><svg class="ic"><use href="#i-sun"/></svg></div></article>
+  <article class="rv card p-8 md:p-10 md:col-span-5 min-h-[22rem]"><p class="tag">Karbon</p><h3>Havadaki karbonu geri yakalamak</h3><p class="mute mt-3 max-w-sm">Yakalama tesisleri CO₂’yi havadan ayırıp yer altında depolamayı hedefliyor.</p><div class="tile" style="background:linear-gradient(135deg,#64748b,#0f172a)"><svg class="ic"><use href="#i-cloud"/></svg></div></article>
+  <article class="rv card p-8 md:p-10 md:col-span-4 min-h-[24rem]"><p class="tag">Yakıt</p><h3>Yeşil hidrojen</h3><p class="mute mt-3">Suyun yenilenebilir elektrikle ayrıştırılmasıyla üretilen temiz yakıt.</p><div class="tile" style="background:linear-gradient(135deg,#38bdf8,#2563eb)"><svg class="ic"><use href="#i-drop"/></svg></div></article>
+  <article class="rv card p-8 md:p-10 md:col-span-4 min-h-[24rem]"><p class="tag">Rüzgâr</p><h3>Açık deniz türbinleri</h3><p class="mute mt-3">Denizdeki güçlü ve sürekli rüzgârdan büyük ölçekli elektrik.</p><div class="tile" style="background:linear-gradient(135deg,#2dd4bf,#0f766e)"><svg class="ic"><use href="#i-wind"/></svg></div></article>
+  <article class="rv card p-8 md:p-10 md:col-span-4 min-h-[24rem]"><p class="tag">Tarım</p><h3>Dikey tarım</h3><p class="mute mt-3">Az su ve az alanla şehir içinde yıl boyu üretim.</p><div class="tile" style="background:linear-gradient(135deg,#86efac,#15803d)"><svg class="ic"><use href="#i-leaf"/></svg></div></article>
+ </div>
+</div></section>
+
+<section id="senaryo" class="bg1 py-24 md:py-32 px-6"><div class="max-w-6xl mx-auto">
+ <div class="rv text-center mb-12"><h2 class="h2">Hangi gelecek?</h2><p class="sub">Bir senaryo seç; kart o sıcaklık artışına göre değişsin.</p></div>
+ <div class="rv">
+  <div id="scard" class="rounded-3xl text-white p-8 md:p-16 min-h-[26rem] flex items-end" style="background-image:linear-gradient(135deg,rgba(255,255,255,.18),transparent 60%)">
+   <div id="sc-in" class="max-w-2xl"><p id="s-k" class="text-sm font-medium opacity-80"></p><p id="s-n" class="text-6xl md:text-8xl font-bold tracking-tight mt-2"></p><h3 id="s-h" class="text-2xl md:text-4xl font-semibold tracking-tight mt-4"></h3><p id="s-d" class="mt-4 text-lg opacity-90"></p></div>
+  </div>
+  <div id="dots" class="flex justify-center gap-8 mt-10"></div>
+ </div>
+</div></section>
+
+<section class="bg2 py-24 md:py-32 px-6"><div class="max-w-6xl mx-auto">
+ <div class="rv text-center"><h2 class="h2">Hangi gelecek neleri değiştirir?</h2><p class="sub">Aynı dünya, üç farklı ısınma düzeyi.</p></div>
+ <div id="tbl" class="grid md:grid-cols-3 gap-14 md:gap-8 mt-16 text-center md:text-left md:max-w-5xl mx-auto"></div>
+ <p class="rv text-center text-xs mute mt-16">Kaynak: IPCC 1,5 °C Özel Raporu. 3 °C sütunu genel eğilimi gösterir.</p>
+</div></section>
+</main>
+
+<!-- 2. SUNUM -->
+<section id="v-sunum" hidden>
+ <header class="rv text-center px-6 pt-20 pb-12"><h1 class="text-5xl md:text-7xl font-semibold tracking-tight">Sunum</h1><p class="sub md:text-2xl">Projenin slaytları, adım adım.</p></header>
+ <div class="bg2 py-16 px-6"><div id="slides" class="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div></div>
+</section>
+
+<!-- 3. AFİŞ -->
+<section id="v-afis" hidden>
+ <header class="rv text-center px-6 pt-20 pb-12"><h1 class="text-5xl md:text-7xl font-semibold tracking-tight">Afiş</h1><p class="sub md:text-2xl">Geleceğin iklimini tek bakışta anlatan poster.</p></header>
+ <div class="bg2 py-16 px-6"><!-- AFİŞ ALANI: afiş hazır olunca bu kutunun içi <img> ile değişecek -->
+  <div class="rv slot max-w-md" style="aspect-ratio:3/4"><svg class="ic"><use href="#i-img"/></svg><p class="font-medium">Afiş burada yer alacak</p><p class="text-sm">Hazır olduğunda bu alana yerleştirilecek.</p></div></div>
+</section>
+
+<!-- 4. PANO -->
+<section id="v-pano" hidden>
+ <header class="rv text-center px-6 pt-20 pb-12"><h1 class="text-5xl md:text-7xl font-semibold tracking-tight">Pano</h1><p class="sub md:text-2xl">Sınıf panosu için hazırlanan tasarım.</p></header>
+ <div class="bg2 py-16 px-6"><!-- PANO ALANI: pano tasarımı hazır olunca buraya eklenecek -->
+  <div class="rv slot max-w-4xl" style="aspect-ratio:16/10"><svg class="ic"><use href="#i-img"/></svg><p class="font-medium">Pano tasarımı burada yer alacak</p><p class="text-sm">Hazır olduğunda bu alana yerleştirilecek.</p></div></div>
+</section>
+
+<!-- 5. OYUN -->
+<section id="v-oyun" hidden>
+ <header class="rv text-center px-6 pt-20 pb-12"><h1 class="text-5xl md:text-7xl font-semibold tracking-tight">Oyun</h1><p class="sub md:text-2xl">Temiz Hava: 30 saniyede atmosferi temizle.</p></header>
+ <div class="bg2 py-16 px-6"><div class="rv max-w-3xl mx-auto">
+  <div class="flex justify-between text-lg font-semibold mb-4"><span>Skor: <span id="sc-n">0</span></span><span>Süre: <span id="tm-n">30</span></span></div>
+  <div id="arena" class="relative rounded-3xl overflow-hidden select-none h-[24rem]" style="background:linear-gradient(#0b3a5b,#0f766e);touch-action:manipulation">
+   <div id="ov" class="absolute inset-0 flex flex-col items-center justify-center gap-4 text-center text-white p-6" style="background:rgba(2,6,12,.55);z-index:5"><p id="ov-t" class="text-lg max-w-sm">☁️ 🏭 🚗 simgelerine dokun: +1 puan.<br>🌳 🌱 ağaçlara dokunma: −2 puan.</p><button id="go" class="btn">Başla</button></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 6. VİDEO -->
+<section id="v-video" hidden>
+ <header class="rv text-center px-6 pt-20 pb-12"><h1 class="text-5xl md:text-7xl font-semibold tracking-tight">Video</h1><p class="sub md:text-2xl">İklimin geleceğini anlatan kısa film.</p></header>
+ <div class="bg2 py-16 px-6"><!-- VİDEO ALANI: video hazır olunca bu kutu <video> ile değişecek -->
+  <div class="rv slot max-w-4xl" style="aspect-ratio:16/9"><svg class="ic"><use href="#i-play"/></svg><p class="font-medium">Video burada yer alacak</p><p class="text-sm">Hazır olduğunda bu alana yerleştirilecek.</p></div></div>
+</section>
+
+<footer class="bg2 px-6 pt-4 pb-10 text-xs"><div class="max-w-6xl mx-auto">
+ <div class="foot grid grid-cols-2 md:grid-cols-4 gap-8 border-t py-8" style="border-color:var(--line)">
+  <div><b>Proje</b><a href="#gelecek">Gelecek</a><a href="#sunum">Sunum</a></div>
+  <div><b>Tasarım</b><a href="#afis">Afiş</a><a href="#pano">Pano</a></div>
+  <div><b>Etkileşim</b><a href="#oyun">Oyun</a><a href="#video">Video</a></div>
+  <div><b>Kaynaklar</b><a href="https://www.ipcc.ch" target="_blank" rel="noopener">IPCC</a><a href="https://climate.nasa.gov" target="_blank" rel="noopener">NASA İklim</a><a href="https://wmo.int" target="_blank" rel="noopener">WMO</a><a href="https://www.un.org/en/climatechange" target="_blank" rel="noopener">BM İklim</a></div>
+ </div>
+ <p class="mute border-t pt-6" style="border-color:var(--line)">© 2026 Geleceğin İklimi. İklim dersi projesi.</p>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+/* Senaryo seçici */
+const SC=[
+{n:'1,5',k:'Paris hedefi',h:'Dengeli bir gelecek',d:'Emisyonlar hızla düşer. Mercan resiflerinin %70–90’ı kaybolur; Arktik’te buzsuz yaz yüzyılda bir görülür.',c:'#0f766e'},
+{n:'2',k:'Zorlu',h:'Daha sıcak, daha riskli bir dünya',d:'Mercan resiflerinin %99’dan fazlası kaybolur. Arktik’te buzsuz yazlar en az on yılda bir görülür.',c:'#b45309'},
+{n:'3',k:'Kritik',h:'Aşırı olayların yaygınlaştığı dünya',d:'Sıcak dalgaları, kuraklık ve sel çok daha sık ve şiddetli olur; kıyı kentleri ve tarım bölgeleri risk altına girer.',c:'#c2410c'},
+{n:'4',k:'Kontrolsüz',h:'Geri dönüşü olmayan değişimler',d:'Ekosistemlerde kalıcı kayıplar, yaygın su ve gıda krizleri ve büyük göç hareketleri riski artar.',c:'#991b1b'}];
+const dots=$('#dots');
+function pick(i){const s=SC[i];$('#scard').style.backgroundColor=s.c;$('#sc-in').style.opacity=0;
+ setTimeout(()=>{$('#s-k').textContent='Senaryo: '+s.k;$('#s-n').textContent='+'+s.n+' °C';$('#s-h').textContent=s.h;$('#s-d').textContent=s.d;$('#sc-in').style.opacity=1},200);
+ [...dots.children].forEach((w,j)=>w.firstChild.classList.toggle('on',j===i))}
+SC.forEach((s,i)=>{const w=document.createElement('div'),b=document.createElement('button');w.className='flex flex-col items-center gap-2';b.className='dot';b.style.background=s.c;b.setAttribute('aria-label','+'+s.n+' °C: '+s.k);b.onclick=()=>pick(i);w.append(b);w.insertAdjacentHTML('beforeend','<span class="text-xs mute">'+s.k+'</span>');dots.append(w)});
+pick(0);
+/* Karşılaştırma */
+const LB=['Mercan resifleri','Buzsuz Arktik yazı','Aşırı hava olayları'],
+TB=[['1,5','Paris hedefi','%70–90 kayıp','Yüzyılda bir','Artar, ama daha sınırlı'],['2','Zorlu','%99’dan fazla kayıp','On yılda en az bir','Belirgin biçimde daha sık'],['3','Kritik','Neredeyse tamamı kaybolur','Daha da sık','Çok daha sık ve şiddetli']];
+$('#tbl').innerHTML=TB.map(c=>`<div class="rv"><p class="text-5xl font-semibold tracking-tight">${c[0]} °C</p><p class="mute mt-1">${c[1]}</p><dl class="mt-8 space-y-6">${LB.map((l,i)=>`<div><dt class="tag">${l}</dt><dd class="text-lg font-medium mt-1">${c[i+2]}</dd></div>`).join('')}</dl></div>`).join('');
+/* Sunum slaytları */
+const SL=[['Geleceğin İklimi','Projenin tanıtımı'],['Bugün neredeyiz?','Isınma ve deniz seviyesi'],['Üç farklı gelecek','1,5, 2 ve 3 °C senaryoları'],['Yeni olaylar','Sıcak dalgası, kuraklık, yangın, sel'],['Çözümler ve buluşlar','Enerji, hidrojen, karbon yakalama'],['Biz ne yapabiliriz?','Günlük hayatta küçük adımlar'],['Sonuç','Gelecek bugünkü seçimlerle şekilleniyor']];
+$('#slides').innerHTML=SL.map((s,i)=>{const dk=i==0||i==6;return `<div class="rv card aspect-[16/10] p-6 flex flex-col justify-between" style="${dk?'background:#0a2540;color:#fff':''}"><span class="text-xs ${dk?'opacity-70':'mute'}">Slayt ${i+1}</span><div><h3 style="font-size:1.35rem">${s[0]}</h3><p class="text-sm mt-1 ${dk?'opacity-70':'mute'}">${s[1]}</p></div></div>`}).join('');
+/* Oyun */
+const stop=(()=>{const ar=$('#arena'),ov=$('#ov'),sc=$('#sc-n'),tm=$('#tm-n'),msg=$('#ov-t'),go=$('#go'),BAD=['☁️','🏭','🚗'],OK=['🌳','🌱'];let n,t,a,b,run=0;
+ function end(){if(!run)return;run=0;clearInterval(a);clearInterval(b);ar.querySelectorAll('.tok').forEach(e=>e.remove());msg.textContent='Süre doldu! Skorun: '+n;go.textContent='Tekrar oyna';ov.hidden=false}
+ function spawn(){const ok=Math.random()<.3,e=document.createElement('button');e.className='tok';e.textContent=(ok?OK:BAD)[Math.random()*(ok?2:3)|0];e.style.left=5+Math.random()*80+'%';e.style.top=5+Math.random()*75+'%';e.onpointerdown=()=>{n=Math.max(0,n+(ok?-2:1));sc.textContent=n;e.remove()};ar.append(e);setTimeout(()=>e.remove(),1200)}
+ go.onclick=()=>{n=0;t=30;run=1;sc.textContent=0;tm.textContent=t;ov.hidden=true;a=setInterval(()=>{tm.textContent=--t;if(t<=0)end()},1000);b=setInterval(spawn,650)};
+ return end})();
+/* Sekmeler (#gelecek, #sunum, #afis, #pano, #oyun, #video) */
+const V=['gelecek','sunum','afis','pano','oyun','video'];
+function route(){let h=location.hash.slice(1);if(!V.includes(h))h='gelecek';
+ V.forEach(v=>{$('#v-'+v).hidden=v!==h});
+ document.querySelectorAll('.nav-l a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+ if(h!=='oyun')stop();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#'+a.dataset.go).scrollIntoView({behavior:'smooth'})});
+/* Kaydırınca beliren bölümler */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(e=>io?io.observe(e):e.classList.add('in'));
+</script>
+</body>
+</html>
